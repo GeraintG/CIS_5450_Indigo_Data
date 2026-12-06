@@ -27,21 +27,34 @@ The input files cover 2024 Q1 through 2026 Q3. Checkout features include bike ty
 
 The notebook covers data cleaning, exploratory analysis, feature engineering, and model selection. Section 5 compares L1 Logistic Regression, Random Forest, Histogram Gradient Boosting, XGBoost, an approximate RBF kernel SVM, and a PyTorch multilayer perceptron. The two Random Forest weighting settings enter the comparison separately. Section 5.5 summarizes the hyperparameter searches and selects the model and cutoff using validation F1.
 
-## Validation results
+## Validation results (Section 5.5)
 
 These scores use the same 689,135 validation rides from 2026 Q1–Q2. Average precision (AP) measures ranking quality, and each model's cutoff maximizes its validation F1.
 
 | Candidate | AP | Tuned F1 |
 | --- | ---: | ---: |
-| XGBoost | 0.4520 | 0.4718 |
+| XGBoost | 0.4521 | 0.4715 |
 | Histogram Gradient Boosting | 0.4510 | 0.4709 |
-| Random Forest, unweighted | 0.4409 | 0.4665 |
-| Random Forest, balanced | 0.4396 | 0.4650 |
+| Random Forest, unweighted | 0.4419 | 0.4670 |
+| Random Forest, balanced | 0.4398 | 0.4657 |
 | Approximate RBF SVM | 0.4198 | 0.4550 |
-| PyTorch MLP | 0.4163 | 0.4512 |
+| PyTorch MLP | 0.4163 | 0.4514 |
 | Logistic Regression | 0.4059 | 0.4441 |
 
-The selected configuration is **XGBoost** at a cutoff of **0.2155**. Section 5.5 retains the full-precision cutoff for the reserved test evaluation.
+Section 5.5 selected **XGBoost** and froze the decision cutoff at `0.21916623413562775`.
+
+## 2026 Q3 final test results (Section 6)
+
+The XGBoost model was evaluated on **541,198 held-out trips** using the frozen cutoff above. Long rides made up **17.48%** of the test set. The saved Section 6 results come from a local XGBoost 3.0.1 rebuild of the selected configuration.
+
+| Metric | Test estimate | 95% confidence interval |
+| --- | ---: | ---: |
+| AP | 0.4214 | 0.4045–0.4360 |
+| Precision | 0.3640 | 0.3526–0.3752 |
+| Recall | 0.5835 | 0.5605–0.6030 |
+| F1 | 0.4484 | 0.4334–0.4614 |
+
+Section 6.2 calculates percentile intervals from **1,999 bootstrap replicates** using **13 calendar blocks** of seven or eight days. The model scores and cutoff are fixed throughout resampling.
 
 ## Data sources
 
