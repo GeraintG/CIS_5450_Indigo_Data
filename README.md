@@ -33,15 +33,15 @@ These scores use the same 689,135 validation rides from 2026 Q1–Q2. Average pr
 
 | Candidate | AP | Tuned F1 |
 | --- | ---: | ---: |
-| XGBoost | 0.4520 | 0.4718 |
-| Histogram Gradient Boosting | 0.4510 | 0.4709 |
-| Random Forest, unweighted | 0.4459 | 0.4701 |
-| Random Forest, balanced | 0.4441 | 0.4696 |
+| XGBoost | 0.4509 | 0.4707 |
+| Random Forest, balanced | 0.4445 | 0.4704 |
+| Random Forest, unweighted | 0.4458 | 0.4694 |
+| Histogram Gradient Boosting | 0.4471 | 0.4688 |
 | Approximate RBF SVM | 0.4198 | 0.4550 |
 | PyTorch MLP | 0.4160 | 0.4509 |
-| Logistic Regression | 0.4059 | 0.4441 |
+| Logistic Regression | 0.4057 | 0.4441 |
 
-Section 5.5 selected **XGBoost** and froze the decision cutoff at `0.21545256674289703`.
+Section 5.5 selected **XGBoost** and froze the decision cutoff at `0.2191614806652069`.
 
 ## 2026 Q3 final test results (Section 6)
 
@@ -49,10 +49,10 @@ Section 6 applies the fitted XGBoost model and the frozen cutoff to **541,198 he
 
 | Metric | Test estimate | 95% confidence interval |
 | --- | ---: | ---: |
-| AP | 0.4214 | 0.4045–0.4360 |
-| Precision | 0.3617 | 0.3504–0.3728 |
-| Recall | 0.5904 | 0.5677–0.6095 |
-| F1 | 0.4486 | 0.4338–0.4613 |
+| AP | 0.4209 | 0.4041–0.4356 |
+| Precision | 0.3628 | 0.3514–0.3742 |
+| Recall | 0.5846 | 0.5610–0.6046 |
+| F1 | 0.4478 | 0.4327–0.4611 |
 
 Section 6.2 calculates percentile intervals from **1,999 bootstrap replicates** using **13 calendar blocks** of seven or eight days. The model scores and cutoff are fixed throughout resampling.
 
